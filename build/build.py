@@ -30,7 +30,7 @@ def nav(active):
     cur = lambda k: ' aria-current="page"' if active == k else ""
     desk = f'''<ul>
 <li><a class="top" href="about.html"{cur("about")}>About</a></li>
-<li><a class="top caret" href="services.html"{cur("services")}>Services</a><ul class="drop"><li class="lbl">Flagship services</li>{svc}<li class="sep"></li><li class="lbl">Advisory services</li>{adv}<li class="sep"></li><li><a href="health-check.html">Supplier health check</a></li><li><a href="services.html">All services →</a></li></ul></li>
+<li><a class="top caret" href="services.html"{cur("services")}>Services</a><ul class="drop"><li class="lbl">Flagship services</li>{svc}<li class="sep"></li><li class="lbl">Advisory services</li>{adv}<li class="sep"></li><li class="lbl">Managed services</li><li><a href="app-care.html">App Care</a></li><li class="sep"></li><li><a href="health-check.html">Supplier health check</a></li><li><a href="services.html">All services →</a></li></ul></li>
 <li><a class="top caret" href="industries.html"{cur("industries")}>Industries</a><ul class="drop">{ind}<li class="sep"></li><li><a href="industries.html">All sectors →</a></li></ul></li>
 <li><a class="top caret" href="insights.html"{cur("insights")}>Insights</a><ul class="drop">{insl}</ul></li>
 <li><a class="top" href="careers.html"{cur("careers")}>Careers</a></li>
@@ -38,7 +38,7 @@ def nav(active):
 </ul>'''
     mob = f'''<nav class="mnav" id="mnav" aria-label="Mobile">
 <a href="index.html">Home</a><a href="about.html">About</a>
-<details><summary>Services</summary>{"".join(f'<a href="{s["file"]}">{E(s["title"])}</a>' for s in SERVICES)}<a href="health-check.html">Supplier health check</a></details>
+<details><summary>Services</summary>{"".join(f'<a href="{s["file"]}">{E(s["title"])}</a>' for s in SERVICES)}<a href="app-care.html">App Care</a><a href="health-check.html">Supplier health check</a></details>
 <details><summary>Industries</summary>{"".join(f'<a href="{i["file"]}">{E(i["title"])}</a>' for i in INDUSTRIES)}</details>
 <details><summary>Insights</summary>{"".join(f'<a href="{h}">{t}</a>' for h, t in ins)}</details>
 <a href="careers.html">Careers</a><a href="contact.html">Contact</a>
@@ -62,7 +62,7 @@ def footer():
 <p class="muted">Commercial contract management and supplier optimisation. Independent, evidence-led and focused on value you can measure.</p>
 <p><a href="mailto:hello@arteze.co.uk">hello@arteze.co.uk</a></p>
 <p><a href="mailto:hello@arteze.co.uk?subject=Subscribe%20to%20Arteze%20insights">Subscribe to insights by email →</a></p></div>
-{col("Services", [(s["file"], s["title"]) for s in SERVICES] + [("health-check.html", "Supplier health check")])}
+{col("Services", [(s["file"], s["title"]) for s in SERVICES] + [("app-care.html", "App Care"), ("health-check.html", "Supplier health check")])}
 {col("Industries", [(i["file"], i["title"]) for i in INDUSTRIES])}
 {col("Insights", [("insights.html", "Articles"), ("brochures.html", "Brochures"), ("success-stories.html", "Success stories"), ("use-cases.html", "Use cases")])}
 {col("Company", [("about.html", "About us"), ("careers.html", "Careers"), ("contact.html", "Contact"), ("https://www.linkedin.com/company/arteze-limited/", "LinkedIn")])}
@@ -291,6 +291,7 @@ def services():
                      "Two flagship models for continuous commercial control, backed by seven focused advisory services you can engage individually or combine.", btns()) + f'''
 <section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Flagship models")}<h2>Built for ongoing value, not one-off fixes</h2></div><div class="g2">{fl}</div></div></section>
 {health_teaser("")}
+<section class="sec tight"><div class="wrap"><div class="card band rv"><div>{eyebrow("Managed service")}<h3>App Care: support for the apps your staff have built</h3><p class="muted" style="margin:0">A monthly fee per app keeps your Power Apps and Power Automate flows supported, monitored and reviewed.</p></div><a class="btn arrow" href="app-care.html">Explore App Care </a></div></div></section>
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Advisory services")}<h2>Specialist help for specific commercial challenges</h2></div><div class="g3">{adv}<div class="card band rv span2"><div><h3>Not sure which service fits?</h3><p class="muted" style="margin:0">Start with the problem. We will tell you honestly which approach, if any, makes sense.</p></div><a class="btn arrow" href="contact.html">Book a free conversation </a></div></div></div></section>
 {cta()}'''
     page("services.html", "Services", "VMaaS, the Joint Account Plan and seven advisory services for IT and outsourced services contracts.", body, "services")
@@ -398,7 +399,7 @@ def careers():
 
 
 def contact():
-    opts = ["VMaaS (Vendor Management as a Service)", "Joint Account Plan", "Contract review and optimisation", "Supplier cost reduction and invoice recovery",
+    opts = ["VMaaS (Vendor Management as a Service)", "Joint Account Plan", "App Care (support for business-built apps)", "Contract review and optimisation", "Supplier cost reduction and invoice recovery",
             "An upcoming renewal or negotiation", "Software licensing or audit support", "Something else"]
     f = lambda n, l, t="text", req=True, ac="": f'<div class="field"><label for="f-{n}">{l}{" *" if req else ""}</label><input id="f-{n}" name="{n}" type="{t}"{" required" if req else ""}{f" autocomplete={ac}" if ac else ""}><p class="err">Please complete this field.</p></div>'
     body = page_hero("Get in touch", "Start with one question. We'll take it from there.",
@@ -419,6 +420,42 @@ def contact():
 <div class="card"><span class="tag">India · Delivery centre</span><h3>Arteze GDC India Private Limited</h3><p class="muted">Unit 532, 5th Floor, Jyothi Granules<br>Kondapur, Gachibowli<br>Hyderabad, TS 500084</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Jyothi+Granules+Kondapur+Hyderabad+500084" target="_blank" rel="noopener">View map</a></div>
 </div></div></section>'''
     page("contact.html", "Contact", "Book a free first conversation with Arteze about a supplier contract, renewal or client relationship.", body, "contact")
+
+
+def app_care():
+    a = APP_CARE
+    steps = "".join(f'<div class="card rv"><span class="num">{i+1:02d}</span><h3>{E(t)}</h3><p class="muted">{E(d)}</p></div>' for i, (t, d) in enumerate(a["steps"]))
+    rows = "".join(f'<tr><th scope="row">{E(n)}</th><td>£{p}</td><td>{E(w)}</td><td>{E(r)}</td><td>{E(f)}</td><td>{E(h)}</td></tr>' for n, p, w, r, f, h in a["tiers"])
+    hard = "".join(f'<li><b>{E(n)}, £{p:,}.</b> {E(d)}</li>' for n, p, d in a["hardening"])
+    num = lambda i, label, hint, price, val: f'''<div class="ac-row"><label for="{i}"><b>{label}</b><span class="small muted">{hint}</span></label>
+<div class="ac-step"><button type="button" data-step="-1" data-for="{i}" aria-label="One fewer">−</button><input type="number" id="{i}" min="0" max="500" value="{val}" inputmode="numeric" data-price="{price}"><button type="button" data-step="1" data-for="{i}" aria-label="One more">+</button></div></div>'''
+    tin = "".join(num("ac-" + n.lower(), f"{E(n)} apps", f"£{p} per app each month", p, v) for (n, p, *_), v in zip(a["tiers"], (5, 15, 30)))
+    hin = "".join(num("ah-" + n.lower(), f"{E(n)} apps", f"£{p:,} once per app", p, 0) for (n, p, _), v in zip(a["hardening"], (0, 0, 0)))
+    body = page_hero("App Care · Support for business-built apps", a["q"], a["lead"],
+                     btns("contact.html?topic=app-care", "Book a free conversation", "#calculator", "Estimate your monthly fee"),
+                     '<a href="services.html">Services</a> / App Care') + f'''
+<section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Sound familiar?")}<h2>The problems we hear most often</h2></div>
+<ol class="numbered rv">{"".join(f"<li>{E(c)}</li>" for c in a["challenges"])}</ol></div></section>
+<section class="sec" id="how"><div class="wrap"><div class="head rv">{eyebrow("How App Care works")}<h2>Five steps from unknown apps to supported apps</h2>
+<p class="lead">We work with Power Apps and Power Automate in your own Microsoft 365 tenant. Your data stays with you, and you keep every decision about which apps we support.</p></div>
+<div class="g3">{steps}<div class="card band rv"><div><h3>Not sure how many apps you have?</h3><p class="muted" style="margin:0">Most organisations do not. Finding out is the first step, and we can do it together.</p></div></div></div></div></section>
+<section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Pricing")}<h2>A monthly fee for each app, based on how much it matters</h2>
+<p class="lead">You choose a tier for each app. Each tier includes a set number of support hours a month and clear response and fix targets.</p></div>
+<div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Per app, per month</th><th scope="col">Typical app</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an app ready for support</h3><p class="muted">Before we support an app, we harden it once for a fixed fee. The fee depends on its size, and we agree it with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
+<div class="rv"><h3>What is included</h3>{ul(a["included"])}<h3 style="margin-top:22px">What is not included</h3><ul class="dashes">{"".join(f"<li>{E(x)}</li>" for x in a["excluded"])}</ul></div></div>
+<p class="note">Prices are in pounds sterling and exclude VAT.</p></div></section>
+<section class="sec deep" id="calculator"><div class="wrap"><div class="head rv">{eyebrow("Pricing calculator")}<h2>Estimate what App Care would cost you</h2>
+<p class="lead">Enter roughly how many apps you have in each tier. If you are unsure, start with a guess and we will check it with you.</p></div>
+<div class="calc ac-calc rv"><div class="card"><h3>Monthly support</h3>{tin}<h3 style="margin-top:26px">One-off hardening <span class="small muted">(optional)</span></h3>{hin}</div>
+<div class="card out" aria-live="polite"><p class="qlabel">Estimated monthly fee</p><b id="ac-month">£0</b>
+<p class="muted" style="margin:0">That is <strong id="ac-year">£0</strong> a year for <strong id="ac-apps">0 apps</strong>.</p>
+<p class="muted">One-off hardening: <strong id="ac-hard">£0</strong></p>
+<p class="note">This is an indicative estimate based only on the numbers you enter. Your final price depends on what we find when we look at your apps together.</p>
+<div class="btns"><a class="btn arrow" id="ac-book" href="contact.html?topic=app-care">Discuss this estimate </a></div></div></div>
+<noscript><p>The calculator needs JavaScript. You can <a href="contact.html?topic=app-care">talk to us directly</a> instead.</p></noscript></div></section>
+{cta("Would you like to know which of your apps need looking after?", "We start by looking at your apps with you and showing you what we find. That first conversation is free and comes with no obligation.", "app-care")}'''
+    page("app-care.html", "App Care", "Managed support for the Power Apps and Power Automate flows your business teams have built, priced per app each month.", body, "services")
 
 
 def health():
@@ -475,5 +512,5 @@ if __name__ == "__main__":
     for s in SERVICES: service_page(s)
     industries()
     for i in INDUSTRIES: industry_page(i)
-    insights(); brochures(); stories(); use_cases(); careers(); contact(); health(); legal(); misc()
+    insights(); brochures(); stories(); use_cases(); careers(); contact(); app_care(); health(); legal(); misc()
     print(len(PAGES), "pages")

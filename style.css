@@ -270,3 +270,19 @@ a.pic:hover .img img{transform:scale(1.04)}
 .prose strong{color:var(--text);font-weight:700}
 .prose blockquote{margin:0 0 1.4em;padding:18px 22px;border-left:3px solid var(--cyan);background:var(--card);border-radius:0 14px 14px 0}
 .prose blockquote p{margin:0;color:var(--text);font-size:1rem}
+
+/* App Care: tier table and calculator */
+.ac-table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.ac-table table{width:100%;border-collapse:collapse;min-width:720px;font-size:.95rem}
+.ac-table th,.ac-table td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.ac-table thead th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.ac-table tbody th{color:var(--text);font-family:Outfit,sans-serif;font-size:1.05rem}
+.ac-table tbody td:nth-child(2){color:var(--text);font-weight:700}
+.ac-table tbody tr:last-child>*{border-bottom:0}
+.ac-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ac-row label{display:flex;flex-direction:column;gap:2px}
+.ac-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.ac-step button{width:40px;height:40px;border:0;background:var(--card-strong);color:var(--text);font-size:20px;cursor:pointer;font-family:inherit}
+.ac-step button:hover{background:var(--cyan-soft)}
+.ac-step input{width:64px;height:40px;border:0;background:transparent;color:var(--text);text-align:center;font:700 16px Manrope,sans-serif;-moz-appearance:textfield}
+.ac-step input::-webkit-inner-spin-button,.ac-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

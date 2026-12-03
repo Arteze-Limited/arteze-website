@@ -443,3 +443,38 @@ ROLES = [
     ("Senior Sourcing & Procurement Lead", "Run market scans, RFIs and RFPs, and negotiate renewals for IT and managed services.", "Milton Keynes / London · Hybrid"),
     ("Software Licensing & SAM Analyst", "Build Effective Licence Positions, find unused seats and support clients through vendor licence reviews.", "Hyderabad · Remote"),
 ]
+
+APP_CARE = dict(
+    q="Who looks after the apps your staff have built?",
+    lead=("Business teams build useful Power Apps and Power Automate flows, then the person who built them moves on. "
+          "App Care gives each app a named team that keeps it running, fixes it when it breaks and tells you which apps "
+          "are worth keeping."),
+    challenges=["An app the whole team relies on stops working, and nobody knows how it was built.",
+                "Flows run under a former colleague's account and fail when that account is closed.",
+                "IT never agreed to support these apps, so problems wait in a queue with no owner.",
+                "Nobody can say how many apps exist, who uses them or what they would cost to replace."],
+    steps=[("Find and record", "We list every app and flow in scope, who owns it, who uses it and what it connects to. "
+            "You get one register that IT and the business can both read."),
+           ("Harden", "We make each app safe to support. That means moving it into a proper solution, running it under a "
+            "service account instead of a person, adding error alerts and writing a short support note."),
+           ("Support", "Our specialists answer issues from 9am to 5pm UK time on working days. Response and fix targets "
+            "depend on how important the app is to your business."),
+           ("Monitor and report", "We watch for failed runs, expiring connections and licence problems before users notice. "
+            "Each month you receive a short report on incidents, changes and hours used."),
+           ("Review", "Every quarter we look at usage with you. Apps nobody uses are retired, and apps that keep growing "
+            "are flagged for a proper rebuild.")],
+    tiers=[("Critical", 250, "A whole team or a customer process stops if it fails.", "1 business hour", "1 business day", "3 hours"),
+           ("Important", 120, "People can work around it for a day or two.", "4 business hours", "3 business days", "1.5 hours"),
+           ("Low", 40, "Useful, but nobody is blocked if it is down.", "Next business day", "Best effort", "30 minutes")],
+    hardening=[("Small", 750, "A single app or flow with a few connections."),
+               ("Medium", 1500, "Several screens or flows, a shared data source and a handful of users."),
+               ("Large", 3000, "Many flows, approvals or integrations, or an app used across departments.")],
+    included=["A named support team that knows your apps.",
+              "Fixes for faults and failed flows, within the hours each tier includes.",
+              "Small changes, such as a new field or an updated email address.",
+              "Monitoring of runs, connections and licences.",
+              "A monthly report and a quarterly review."],
+    excluded=["New apps or major rebuilds, which we quote for separately.",
+              "Microsoft licences, which stay with you.",
+              "Support outside 9am to 5pm UK time on working days."],
+)

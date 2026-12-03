@@ -56,11 +56,39 @@
     range.addEventListener("input", upd); upd();
   }
 
+  /* App Care pricing calculator */
+  var ac = doc.querySelector(".ac-calc");
+  if (ac) {
+    var gbp = function (n) { return "£" + n.toLocaleString("en-GB"); };
+    var ins = ac.querySelectorAll("input[type=number]");
+    var calc = function () {
+      var month = 0, hard = 0, apps = 0, parts = [];
+      ins.forEach(function (el) {
+        var n = Math.max(0, Math.min(500, Math.floor(+el.value) || 0)), p = +el.getAttribute("data-price");
+        if (el.id.indexOf("ac-") === 0) { month += n * p; apps += n; if (n) parts.push(n + " " + el.id.slice(3)); }
+        else { hard += n * p; if (n) parts.push(n + " " + el.id.slice(3) + " to harden"); }
+      });
+      doc.getElementById("ac-month").textContent = gbp(month);
+      doc.getElementById("ac-year").textContent = gbp(month * 12);
+      doc.getElementById("ac-apps").textContent = apps + (apps === 1 ? " app" : " apps");
+      doc.getElementById("ac-hard").textContent = gbp(hard);
+      var msg = "I used the App Care calculator (" + parts.join(", ") + "). The estimate was " + gbp(month) + " a month" + (hard ? " plus " + gbp(hard) + " one-off hardening" : "") + ". I would like to talk it through.";
+      doc.getElementById("ac-book").href = "contact.html?topic=app-care&message=" + encodeURIComponent(msg);
+    };
+    ac.addEventListener("input", calc);
+    ac.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]"); if (!b) return;
+      var el = doc.getElementById(b.getAttribute("data-for"));
+      el.value = Math.max(0, Math.min(500, (Math.floor(+el.value) || 0) + +b.getAttribute("data-step"))); calc();
+    });
+    calc();
+  }
+
   /* contact form: opens the visitor's email app with the details filled in */
   var form = doc.getElementById("contact-form");
   if (form) {
     var q = new URLSearchParams(location.search), sel = form.elements.topic;
-    var map = { vmaas: "VMaaS (Vendor Management as a Service)", jap: "Joint Account Plan" };
+    var map = { vmaas: "VMaaS (Vendor Management as a Service)", jap: "Joint Account Plan", "app-care": "App Care (support for business-built apps)" };
     var want = map[q.get("topic")] || q.get("topic");
     if (want) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) sel.selectedIndex = i;
     if (q.get("message")) form.elements.message.value = q.get("message");
