@@ -61,6 +61,7 @@
   if (ac) {
     var gbp = function (n) { return "£" + n.toLocaleString("en-GB"); };
     var ins = ac.querySelectorAll("input[type=number]");
+    var band = function (v) { return v ? gbp(Math.floor(v * 0.85 / 50) * 50) + " to " + gbp(Math.ceil(v * 1.15 / 50) * 50) : gbp(0); };
     var calc = function () {
       var month = 0, hard = 0, apps = 0, parts = [];
       ins.forEach(function (el) {
@@ -68,11 +69,11 @@
         if (el.id.indexOf("ac-") === 0) { month += n * p; apps += n; if (n) parts.push(n + " " + el.id.slice(3)); }
         else { hard += n * p; if (n) parts.push(n + " " + el.id.slice(3) + " to harden"); }
       });
-      doc.getElementById("ac-month").textContent = gbp(month);
-      doc.getElementById("ac-year").textContent = gbp(month * 12);
+      doc.getElementById("ac-month").textContent = band(month);
+      doc.getElementById("ac-year").textContent = band(month * 12);
       doc.getElementById("ac-apps").textContent = apps + (apps === 1 ? " app" : " apps");
-      doc.getElementById("ac-hard").textContent = gbp(hard);
-      var msg = "I used the App Care calculator (" + parts.join(", ") + "). The estimate was " + gbp(month) + " a month" + (hard ? " plus " + gbp(hard) + " one-off hardening" : "") + ". I would like to talk it through.";
+      doc.getElementById("ac-hard").textContent = band(hard);
+      var msg = "I used the App Care calculator (" + parts.join(", ") + "). The estimated range was " + band(month) + " a month" + (hard ? " plus " + band(hard) + " one-off hardening" : "") + ". I would like to talk it through.";
       doc.getElementById("ac-book").href = "contact.html?topic=app-care&message=" + encodeURIComponent(msg);
     };
     ac.addEventListener("input", calc);

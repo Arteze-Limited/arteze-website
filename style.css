@@ -286,3 +286,4 @@ a.pic:hover .img img{transform:scale(1.04)}
 .ac-step button:hover{background:var(--cyan-soft)}
 .ac-step input{width:64px;height:40px;border:0;background:transparent;color:var(--text);text-align:center;font:700 16px Manrope,sans-serif;-moz-appearance:textfield}
 .ac-step input::-webkit-inner-spin-button,.ac-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ac-calc .out b#ac-month{font-size:clamp(1.6rem,3.2vw,2.3rem)}

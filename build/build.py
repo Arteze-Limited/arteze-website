@@ -425,12 +425,12 @@ def contact():
 def app_care():
     a = APP_CARE
     steps = "".join(f'<div class="card rv"><span class="num">{i+1:02d}</span><h3>{E(t)}</h3><p class="muted">{E(d)}</p></div>' for i, (t, d) in enumerate(a["steps"]))
-    rows = "".join(f'<tr><th scope="row">{E(n)}</th><td>£{p}</td><td>{E(w)}</td><td>{E(r)}</td><td>{E(f)}</td><td>{E(h)}</td></tr>' for n, p, w, r, f, h in a["tiers"])
-    hard = "".join(f'<li><b>{E(n)}, £{p:,}.</b> {E(d)}</li>' for n, p, d in a["hardening"])
+    rows = "".join(f'<tr><th scope="row">{E(n)}</th><td>{E(w)}</td><td>{E(r)}</td><td>{E(f)}</td><td>{E(h)}</td></tr>' for n, p, w, r, f, h in a["tiers"])
+    hard = "".join(f'<li><b>{E(n)}.</b> {E(d)}</li>' for n, p, d in a["hardening"])
     num = lambda i, label, hint, price, val: f'''<div class="ac-row"><label for="{i}"><b>{label}</b><span class="small muted">{hint}</span></label>
 <div class="ac-step"><button type="button" data-step="-1" data-for="{i}" aria-label="One fewer">−</button><input type="number" id="{i}" min="0" max="500" value="{val}" inputmode="numeric" data-price="{price}"><button type="button" data-step="1" data-for="{i}" aria-label="One more">+</button></div></div>'''
-    tin = "".join(num("ac-" + n.lower(), f"{E(n)} apps", f"£{p} per app each month", p, v) for (n, p, *_), v in zip(a["tiers"], (5, 15, 30)))
-    hin = "".join(num("ah-" + n.lower(), f"{E(n)} apps", f"£{p:,} once per app", p, 0) for (n, p, _), v in zip(a["hardening"], (0, 0, 0)))
+    tin = "".join(num("ac-" + n.lower(), f"{E(n)} apps", f"Paid monthly, per app", p, v) for (n, p, *_), v in zip(a["tiers"], (5, 15, 30)))
+    hin = "".join(num("ah-" + n.lower(), f"{E(n)} apps", f"A one-off fee per app", p, 0) for (n, p, _), v in zip(a["hardening"], (0, 0, 0)))
     body = page_hero("App Care · Support for business-built apps", a["q"], a["lead"],
                      btns("contact.html?topic=app-care", "Book a free conversation", "#calculator", "Estimate your monthly fee"),
                      '<a href="services.html">Services</a> / App Care') + f'''
@@ -440,18 +440,18 @@ def app_care():
 <p class="lead">We work with Power Apps and Power Automate in your own Microsoft 365 tenant. Your data stays with you, and you keep every decision about which apps we support.</p></div>
 <div class="g3">{steps}<div class="card band rv"><div><h3>Not sure how many apps you have?</h3><p class="muted" style="margin:0">Most organisations do not. Finding out is the first step, and we can do it together.</p></div></div></div></div></section>
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Pricing")}<h2>A monthly fee for each app, based on how much it matters</h2>
-<p class="lead">You choose a tier for each app. Each tier includes a set number of support hours a month and clear response and fix targets.</p></div>
-<div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Per app, per month</th><th scope="col">Typical app</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an app ready for support</h3><p class="muted">Before we support an app, we harden it once for a fixed fee. The fee depends on its size, and we agree it with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
+<p class="lead">You choose a tier for each app. Fees start from £40 per app each month, and each tier includes a set number of support hours and clear response and fix targets.</p></div>
+<div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Typical app</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an app ready for support</h3><p class="muted">Before we support an app, we harden it once for a fixed fee. Fees start from £750 per app, depend on its size and are agreed with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
 <div class="rv"><h3>What is included</h3>{ul(a["included"])}<h3 style="margin-top:22px">What is not included</h3><ul class="dashes">{"".join(f"<li>{E(x)}</li>" for x in a["excluded"])}</ul></div></div>
 <p class="note">Prices are in pounds sterling and exclude VAT.</p></div></section>
 <section class="sec deep" id="calculator"><div class="wrap"><div class="head rv">{eyebrow("Pricing calculator")}<h2>Estimate what App Care would cost you</h2>
 <p class="lead">Enter roughly how many apps you have in each tier. If you are unsure, start with a guess and we will check it with you.</p></div>
 <div class="calc ac-calc rv"><div class="card"><h3>Monthly support</h3>{tin}<h3 style="margin-top:26px">One-off hardening <span class="small muted">(optional)</span></h3>{hin}</div>
-<div class="card out" aria-live="polite"><p class="qlabel">Estimated monthly fee</p><b id="ac-month">£0</b>
-<p class="muted" style="margin:0">That is <strong id="ac-year">£0</strong> a year for <strong id="ac-apps">0 apps</strong>.</p>
+<div class="card out" aria-live="polite"><p class="qlabel">Estimated monthly range</p><b id="ac-month">£0</b>
+<p class="muted" style="margin:0">That is roughly <strong id="ac-year">£0</strong> a year for <strong id="ac-apps">0 apps</strong>.</p>
 <p class="muted">One-off hardening: <strong id="ac-hard">£0</strong></p>
-<p class="note">This is an indicative estimate based only on the numbers you enter. Your final price depends on what we find when we look at your apps together.</p>
+<p class="note">This is an indicative range based only on the numbers you enter. Your final price depends on what we find when we look at your apps together.</p>
 <div class="btns"><a class="btn arrow" id="ac-book" href="contact.html?topic=app-care">Discuss this estimate </a></div></div></div>
 <noscript><p>The calculator needs JavaScript. You can <a href="contact.html?topic=app-care">talk to us directly</a> instead.</p></noscript></div></section>
 {cta("Would you like to know which of your apps need looking after?", "We start by looking at your apps with you and showing you what we find. That first conversation is free and comes with no obligation.", "app-care")}'''
