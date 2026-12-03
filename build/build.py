@@ -442,9 +442,9 @@ def app_care():
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Pricing")}<h2>A monthly fee for each agent or app, based on how much it matters</h2>
 <p class="lead">You choose a tier for each agent or app. Fees start from £40 each per month, and each tier includes a set number of support hours and clear response and fix targets.</p></div>
 <div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Typical use</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an agent or app ready for support</h3><p class="muted">Before we support an agent or app, we harden it once for a fixed fee. Fees start from £750 each, depend on its size and are agreed with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
+<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an agent or app ready for support</h3><p class="muted">Critical agents and apps, and any that run under a person's own account, are hardened once before support starts. The fixed fee starts from £750, depends on size and is agreed with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
 <div class="rv"><h3>What is included</h3>{ul(a["included"])}<h3 style="margin-top:22px">What is not included</h3><ul class="dashes">{"".join(f"<li>{E(x)}</li>" for x in a["excluded"])}</ul></div></div>
-<p class="note">Prices are in pounds sterling and exclude VAT.</p></div></section>
+<p class="note">There is no long contract. You commit to three months, then carry on month to month. Prices are in pounds sterling and exclude VAT.</p></div></section>
 <section class="sec deep" id="calculator"><div class="wrap"><div class="head rv">{eyebrow("Pricing calculator")}<h2>Estimate what App Care would cost you</h2>
 <p class="lead">Enter roughly how many agents and apps you have in each tier. If you are unsure, start with a guess and we will check it with you.</p></div>
 <div class="calc ac-calc rv"><div class="card"><h3>Monthly support</h3>{tin}<h3 style="margin-top:26px">One-off hardening <span class="small muted">(optional)</span></h3>{hin}</div>
