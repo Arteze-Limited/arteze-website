@@ -71,7 +71,7 @@
       });
       doc.getElementById("ac-month").textContent = band(month);
       doc.getElementById("ac-year").textContent = band(month * 12);
-      doc.getElementById("ac-apps").textContent = apps + (apps === 1 ? " app" : " apps");
+      doc.getElementById("ac-apps").textContent = apps + (apps === 1 ? " item" : " agents and apps");
       doc.getElementById("ac-hard").textContent = band(hard);
       var msg = "I used the App Care calculator (" + parts.join(", ") + "). The estimated range was " + band(month) + " a month" + (hard ? " plus " + band(hard) + " one-off hardening" : "") + ". I would like to talk it through.";
       doc.getElementById("ac-book").href = "contact.html?topic=app-care&message=" + encodeURIComponent(msg);
@@ -89,7 +89,7 @@
   var form = doc.getElementById("contact-form");
   if (form) {
     var q = new URLSearchParams(location.search), sel = form.elements.topic;
-    var map = { vmaas: "VMaaS (Vendor Management as a Service)", jap: "Joint Account Plan", "app-care": "App Care (support for business-built apps)" };
+    var map = { vmaas: "VMaaS (Vendor Management as a Service)", jap: "Joint Account Plan", "app-care": "App Care (support for business-built agents and apps)" };
     var want = map[q.get("topic")] || q.get("topic");
     if (want) for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text === want) sel.selectedIndex = i;
     if (q.get("message")) form.elements.message.value = q.get("message");

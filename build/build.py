@@ -291,7 +291,7 @@ def services():
                      "Two flagship models for continuous commercial control, backed by seven focused advisory services you can engage individually or combine.", btns()) + f'''
 <section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Flagship models")}<h2>Built for ongoing value, not one-off fixes</h2></div><div class="g2">{fl}</div></div></section>
 {health_teaser("")}
-<section class="sec tight"><div class="wrap"><div class="card band rv"><div>{eyebrow("Managed service")}<h3>App Care: support for the apps your staff have built</h3><p class="muted" style="margin:0">A monthly fee per app keeps your Power Apps and Power Automate flows supported, monitored and reviewed.</p></div><a class="btn arrow" href="app-care.html">Explore App Care </a></div></div></section>
+<section class="sec tight"><div class="wrap"><div class="card band rv"><div>{eyebrow("Managed service")}<h3>App Care: support for the agents and apps your staff have built</h3><p class="muted" style="margin:0">A monthly fee for each one keeps your Copilot Studio agents, Power Apps and Power Automate flows supported, monitored and reviewed.</p></div><a class="btn arrow" href="app-care.html">Explore App Care </a></div></div></section>
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Advisory services")}<h2>Specialist help for specific commercial challenges</h2></div><div class="g3">{adv}<div class="card band rv span2"><div><h3>Not sure which service fits?</h3><p class="muted" style="margin:0">Start with the problem. We will tell you honestly which approach, if any, makes sense.</p></div><a class="btn arrow" href="contact.html">Book a free conversation </a></div></div></div></section>
 {cta()}'''
     page("services.html", "Services", "VMaaS, the Joint Account Plan and seven advisory services for IT and outsourced services contracts.", body, "services")
@@ -399,7 +399,7 @@ def careers():
 
 
 def contact():
-    opts = ["VMaaS (Vendor Management as a Service)", "Joint Account Plan", "App Care (support for business-built apps)", "Contract review and optimisation", "Supplier cost reduction and invoice recovery",
+    opts = ["VMaaS (Vendor Management as a Service)", "Joint Account Plan", "App Care (support for business-built agents and apps)", "Contract review and optimisation", "Supplier cost reduction and invoice recovery",
             "An upcoming renewal or negotiation", "Software licensing or audit support", "Something else"]
     f = lambda n, l, t="text", req=True, ac="": f'<div class="field"><label for="f-{n}">{l}{" *" if req else ""}</label><input id="f-{n}" name="{n}" type="{t}"{" required" if req else ""}{f" autocomplete={ac}" if ac else ""}><p class="err">Please complete this field.</p></div>'
     body = page_hero("Get in touch", "Start with one question. We'll take it from there.",
@@ -429,33 +429,33 @@ def app_care():
     hard = "".join(f'<li><b>{E(n)}.</b> {E(d)}</li>' for n, p, d in a["hardening"])
     num = lambda i, label, hint, price, val: f'''<div class="ac-row"><label for="{i}"><b>{label}</b><span class="small muted">{hint}</span></label>
 <div class="ac-step"><button type="button" data-step="-1" data-for="{i}" aria-label="One fewer">−</button><input type="number" id="{i}" min="0" max="500" value="{val}" inputmode="numeric" data-price="{price}"><button type="button" data-step="1" data-for="{i}" aria-label="One more">+</button></div></div>'''
-    tin = "".join(num("ac-" + n.lower(), f"{E(n)} apps", f"Paid monthly, per app", p, v) for (n, p, *_), v in zip(a["tiers"], (5, 15, 30)))
-    hin = "".join(num("ah-" + n.lower(), f"{E(n)} apps", f"A one-off fee per app", p, 0) for (n, p, _), v in zip(a["hardening"], (0, 0, 0)))
-    body = page_hero("App Care · Support for business-built apps", a["q"], a["lead"],
+    tin = "".join(num("ac-" + n.lower(), f"{E(n)}", f"Agents and apps, paid monthly", p, v) for (n, p, *_), v in zip(a["tiers"], (5, 15, 30)))
+    hin = "".join(num("ah-" + n.lower(), f"{E(n)}", f"A one-off fee each", p, 0) for (n, p, _), v in zip(a["hardening"], (0, 0, 0)))
+    body = page_hero("App Care · Support for business-built agents and apps", a["q"], a["lead"],
                      btns("contact.html?topic=app-care", "Book a free conversation", "#calculator", "Estimate your monthly fee"),
                      '<a href="services.html">Services</a> / App Care') + f'''
 <section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Sound familiar?")}<h2>The problems we hear most often</h2></div>
 <ol class="numbered rv">{"".join(f"<li>{E(c)}</li>" for c in a["challenges"])}</ol></div></section>
-<section class="sec" id="how"><div class="wrap"><div class="head rv">{eyebrow("How App Care works")}<h2>Five steps from unknown apps to supported apps</h2>
-<p class="lead">We work with Power Apps and Power Automate in your own Microsoft 365 tenant. Your data stays with you, and you keep every decision about which apps we support.</p></div>
-<div class="g3">{steps}<div class="card band rv"><div><h3>Not sure how many apps you have?</h3><p class="muted" style="margin:0">Most organisations do not. Finding out is the first step, and we can do it together.</p></div></div></div></div></section>
-<section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Pricing")}<h2>A monthly fee for each app, based on how much it matters</h2>
-<p class="lead">You choose a tier for each app. Fees start from £40 per app each month, and each tier includes a set number of support hours and clear response and fix targets.</p></div>
-<div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Typical app</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an app ready for support</h3><p class="muted">Before we support an app, we harden it once for a fixed fee. Fees start from £750 per app, depend on its size and are agreed with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
+<section class="sec" id="how"><div class="wrap"><div class="head rv">{eyebrow("How App Care works")}<h2>Five steps from unknown agents and apps to supported ones</h2>
+<p class="lead">We work with Copilot Studio, Power Apps and Power Automate in your own Microsoft 365 tenant. Your data stays with you, and you keep every decision about what we support.</p></div>
+<div class="g3">{steps}<div class="card band rv"><div><h3>Not sure how many agents and apps you have?</h3><p class="muted" style="margin:0">Most organisations do not. Finding out is the first step, and we can do it together.</p></div></div></div></div></section>
+<section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Pricing")}<h2>A monthly fee for each agent or app, based on how much it matters</h2>
+<p class="lead">You choose a tier for each agent or app. Fees start from £40 each per month, and each tier includes a set number of support hours and clear response and fix targets.</p></div>
+<div class="ac-table rv"><table><thead><tr><th scope="col">Tier</th><th scope="col">Typical use</th><th scope="col">First response</th><th scope="col">Fix target</th><th scope="col">Support hours included</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="g2" style="margin-top:28px"><div class="rv"><h3>Getting an agent or app ready for support</h3><p class="muted">Before we support an agent or app, we harden it once for a fixed fee. Fees start from £750 each, depend on its size and are agreed with you before any work starts.</p><ul class="dashes">{hard}</ul></div>
 <div class="rv"><h3>What is included</h3>{ul(a["included"])}<h3 style="margin-top:22px">What is not included</h3><ul class="dashes">{"".join(f"<li>{E(x)}</li>" for x in a["excluded"])}</ul></div></div>
 <p class="note">Prices are in pounds sterling and exclude VAT.</p></div></section>
 <section class="sec deep" id="calculator"><div class="wrap"><div class="head rv">{eyebrow("Pricing calculator")}<h2>Estimate what App Care would cost you</h2>
-<p class="lead">Enter roughly how many apps you have in each tier. If you are unsure, start with a guess and we will check it with you.</p></div>
+<p class="lead">Enter roughly how many agents and apps you have in each tier. If you are unsure, start with a guess and we will check it with you.</p></div>
 <div class="calc ac-calc rv"><div class="card"><h3>Monthly support</h3>{tin}<h3 style="margin-top:26px">One-off hardening <span class="small muted">(optional)</span></h3>{hin}</div>
 <div class="card out" aria-live="polite"><p class="qlabel">Estimated monthly range</p><b id="ac-month">£0</b>
 <p class="muted" style="margin:0">That is roughly <strong id="ac-year">£0</strong> a year for <strong id="ac-apps">0 apps</strong>.</p>
 <p class="muted">One-off hardening: <strong id="ac-hard">£0</strong></p>
-<p class="note">This is an indicative range based only on the numbers you enter. Your final price depends on what we find when we look at your apps together.</p>
+<p class="note">This is an indicative range based only on the numbers you enter. Your final price depends on what we find when we look at them together.</p>
 <div class="btns"><a class="btn arrow" id="ac-book" href="contact.html?topic=app-care">Discuss this estimate </a></div></div></div>
 <noscript><p>The calculator needs JavaScript. You can <a href="contact.html?topic=app-care">talk to us directly</a> instead.</p></noscript></div></section>
-{cta("Would you like to know which of your apps need looking after?", "We start by looking at your apps with you and showing you what we find. That first conversation is free and comes with no obligation.", "app-care")}'''
-    page("app-care.html", "App Care", "Managed support for the Power Apps and Power Automate flows your business teams have built, priced per app each month.", body, "services")
+{cta("Would you like to know which of your agents and apps need looking after?", "We start by looking at what your teams have built and showing you what we find. That first conversation is free and comes with no obligation.", "app-care")}'''
+    page("app-care.html", "App Care", "Managed support for the Copilot Studio agents, Power Apps and Power Automate flows your business teams have built, priced per item each month.", body, "services")
 
 
 def health():
