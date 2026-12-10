@@ -75,9 +75,9 @@ def footer():
 <script src="script.js" defer></script>'''
 
 
-def page(path, title, desc, body, active=None, noindex=False):
+def page(path, title, desc, body, active=None, noindex=False, full_title=None):
     url = SITE + "/" + ("" if path == "index.html" else path)
-    full = title if path == "index.html" else f"{title} | Arteze"
+    full = full_title or (title if path == "index.html" else f"{title} | Arteze")
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     out = f'''<!doctype html>
 <html lang="en-GB">
@@ -205,6 +205,37 @@ def track_record():
 <p><a class="link arrow" href="success-stories.html">Read the success stories </a></p></div></section>'''
 
 
+def labelled(items):
+    """Bullets written as 'Label: text' get the label in bold."""
+    out = []
+    for x in items:
+        if ": " in x:
+            a, b = x.split(": ", 1)
+            out.append(f"<li><strong>{E(a)}:</strong> {E(b)}</li>")
+        else:
+            out.append(f"<li>{E(x)}</li>")
+    return "".join(out)
+
+
+def detail_section(eb, h2, paras, h3, items, more=None, link=None, cls="", list_cls="ticks", sid=None):
+    """Explanatory section: heading and paragraphs on the left, a card with a list on the right,
+    and an optional closing sub-heading with a paragraph and a link underneath."""
+    idattr = f' id="{sid}"' if sid else ""
+    ps = "".join(f'<p class="lead">{E(x)}</p>' for x in paras)
+    tail = ""
+    if link and not more:
+        ps += f'<div class="btns"><a class="btn arrow" href="{link[0]}">{E(link[1])} </a></div>'
+        link = None
+    if more or link:
+        mh = f"<h3>{E(more[0])}</h3><p class=\"muted\">{E(more[1])}</p>" if more else ""
+        lk = f'<a class="btn arrow" href="{link[0]}">{E(link[1])} </a>' if link else ""
+        tail = f'<div class="detail-more rv">{mh}{lk}</div>'
+    if not items:
+        return f'''<section class="sec {cls}"{idattr}><div class="wrap"><div class="head rv">{eyebrow(eb)}<h2>{E(h2)}</h2>{ps}</div>{tail}</div></section>'''
+    return f'''<section class="sec {cls}"{idattr}><div class="wrap"><div class="g2 detail"><div class="rv">{eyebrow(eb)}<h2>{E(h2)}</h2>{ps}</div>
+<div class="card rv"><h3>{E(h3)}</h3><ul class="{list_cls}">{labelled(items)}</ul></div></div>{tail}</div></section>'''
+
+
 # ---------- pages ----------
 def home():
     s1, s2 = SERVICES[0], SERVICES[1]
@@ -225,6 +256,12 @@ def home():
 <ul class="results"><li>£7m software renewal brought down to £4m (infrastructure programme)*</li><li>£6.5m saved in everyday running costs (public sector)*</li>
 <li>About £1m saved moving from one supplier to several (insurance)*</li><li>Contract changes agreed in 5 days instead of 25*</li></ul>
 <p class="note">*Results from roles our founder held before setting up Arteze. Client details are withheld.</p></div></section>
+
+{detail_section("Why it matters", "Why IT contract management matters",
+    ["Signing a good contract is only the start. Most of its value is won or lost afterwards, in how renewals, invoices, credits and supplier performance are handled over the life of the deal.",
+     "When nobody is watching those things closely, costs creep up without anyone noticing. We help organisations find where that is happening in their own contracts and put it right."],
+    None, None,
+    link=("services.html", "Explore our services"))}
 
 <section class="sec cmp"><div class="wrap"><div class="head rv">{eyebrow("The commercial reality")}<h2>Same contract, same supplier. A very different number on your P&amp;L.</h2>
 <p class="lead">The difference between overspending and saving is rarely the deal itself. It's how the contract is managed once it's signed.</p></div>
@@ -252,8 +289,8 @@ def home():
 <p class="lead">Engage us for a single, focused piece of work, or combine services into a wider programme.</p></div><div class="g3">{adv}<div class="card band rv span2"><div><h3>Need an independent view of your contracts?</h3><p class="muted" style="margin:0">Tell us which contracts are on your mind, and we will tell you where we would look first.</p></div><a class="btn arrow" href="contact.html">Request a contract review </a></div></div></div></section>
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Sectors we support")}<h2>Every sector has its own supplier traps. We know where to look.</h2></div><div class="g3">{inds}<div class="card band rv span2"><div><h3>Don't see your sector?</h3><p class="muted" style="margin:0">Supplier contracts look different in every sector, but the questions worth asking are often the same.</p></div><a class="btn arrow" href="contact.html">Talk to us </a></div></div></div></section>
 {cta()}'''
-    page("index.html", "Arteze | Commercial Contract Management & Supplier Optimisation",
-         "Arteze helps organisations get more from their IT and outsourcing suppliers, and helps IT service providers understand and strengthen their client relationships.", body)
+    page("index.html", "IT Contract Management & Supplier Optimisation | Arteze",
+         "Arteze Limited helps organisations manage IT supplier contracts, optimise costs, improve supplier performance and identify hidden commercial value.", body)
 
 
 def about():
@@ -269,7 +306,14 @@ def about():
             ("Continuous improvement", "Structured review cycles that keep supplier relationships getting better.")]
     body = page_hero("About Arteze", "We ask the questions that help both sides of a contract get more from it.",
                      "Arteze helps organisations take control of their IT and outsourced services contracts. We find out what you're really paying for, where value is leaking, and how to build supplier relationships that deliver on their promises.",
-                     btns()) + f'''
+                     btns()) + detail_section("Our approach", "Our approach to commercial contract management",
+    ["We think every supplier relationship should be able to show what it is worth to the business. We work with your finance, procurement and IT teams to understand the agreements you already have, find where they could work harder, and set up the habits that keep them in good shape.",
+     "Our aim is simple. You should know what you are paying for, why you are paying for it, and whether you are getting it."],
+    "What makes Arteze different",
+    ["Independent: We take no commission from suppliers and have no ties to vendors, so our advice is about what is right for you.",
+     "Based on evidence: Every recommendation is backed by the contract, the invoices and the supplier's actual performance.",
+     "Focused on money: We measure our work in savings, costs avoided and better contract value.",
+     "In it for the long term: We can stay on after the first review to keep monitoring and governance running."]) + f'''
 <section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Our methodology")}<h2>A four-step framework that turns curiosity into commercial results</h2>
 <p class="lead">Every engagement follows the same disciplined path across the supplier lifecycle, so improvements are found, delivered and sustained.</p></div>
 <div class="g4">{"".join(f'<div class="card rv"><span class="num">{i+1:02d}</span><h3>{a}</h3><p class="muted">{b}</p><span class="tag" style="margin:0">{c}</span></div>' for i, (a, b, c) in enumerate(steps))}</div></div></section>
@@ -281,20 +325,31 @@ def about():
 <div class="stats rv"><div class="stat"><b>£10m+</b><span>Savings delivered</span></div><div class="stat"><b>£6.7m+</b><span>Costs avoided</span></div><div class="stat"><b>£0.7m+</b><span>Savings identified</span></div><div class="stat"><b>£650m+</b><span>Contracts governed</span></div></div>
 {btns("contact.html", "Speak with our founder")}</div></section>
 {cta()}'''
-    page("about.html", "About Arteze", "Arteze is an independent UK consultancy helping organisations and IT service providers get more from their supplier contracts.", body, "about")
+    page("about.html", "About Arteze", "Learn about Arteze Limited and our independent approach to IT contract management, supplier optimisation, commercial governance and measurable business value.", body, "about",
+         full_title="About Arteze Limited | Independent IT Contract Management Experts")
 
 
 def services():
     fl = "".join(f'''<a class="card pic rv" href="{s["file"]}"><div class="img"><img src="assets/photos/{s["art"]}.jpg" alt="" loading="lazy" width="463" height="289"></div><div class="body"><span class="tag">{E(s["eyebrow"])}</span><h3>{E(s["title"])}</h3><p class="muted">{E(s["desc"])}</p><span class="link arrow">Explore {E(s["title"])} </span></div></a>''' for s in SERVICES[:2])
     adv = "".join(svc_card(s, i + 1, s["q"] + " " + s["card"]) for i, s in enumerate(ADVISORY))
     body = page_hero("Our services", "Every contract has untapped value. Here's how we unlock it.",
-                     "Two flagship models for continuous commercial control, backed by seven focused advisory services you can engage individually or combine.", btns()) + f'''
+                     "Two flagship models for continuous commercial control, backed by seven focused advisory services you can engage individually or combine.", btns()) + detail_section("How we help", "How our IT contract management services improve supplier performance",
+    ["Good supplier management needs a steady routine of reviewing agreements, watching what is being spent and keeping each supplier relationship honest and productive.",
+     "Our services give you that routine, or fill the gaps in the one you already have, so you stop paying for what you do not need and get better results from the contracts you keep."],
+    "What you get from it",
+    ["Clear visibility: You know what each supplier has committed to, what you have committed to, and when each contract renews.",
+     "Tighter cost control: Unused services, unnecessary subscriptions and pricing errors are found and dealt with.",
+     "Better supplier relationships: Suppliers know what is expected of them, and regular reviews keep both sides talking.",
+     "Less commercial risk: Contract gaps, renewal risks and unexpected charges are spotted before they become expensive.",
+     "Results you can measure: Savings, costs avoided and supplier performance are tracked and reported, so you can see what has changed."],
+    link=("contact.html", "Discuss your supplier management needs")) + f'''
 <section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Flagship models")}<h2>Built for ongoing value, not one-off fixes</h2></div><div class="g2">{fl}</div></div></section>
 {health_teaser("")}
 <section class="sec tight"><div class="wrap"><div class="card band rv"><div>{eyebrow("Managed service")}<h3>App Care: support for the agents and apps your staff have built</h3><p class="muted" style="margin:0">A monthly fee for each one keeps your Copilot Studio agents, Power Apps and Power Automate flows supported, monitored and reviewed.</p></div><a class="btn arrow" href="app-care.html">Explore App Care </a></div></div></section>
 <section class="sec raise"><div class="wrap"><div class="head rv">{eyebrow("Advisory services")}<h2>Specialist help for specific commercial challenges</h2></div><div class="g3">{adv}<div class="card band rv span2"><div><h3>Not sure which service fits?</h3><p class="muted" style="margin:0">Start with the problem. We will tell you honestly which approach, if any, makes sense.</p></div><a class="btn arrow" href="contact.html">Book a free conversation </a></div></div></div></section>
 {cta()}'''
-    page("services.html", "Services", "VMaaS, the Joint Account Plan and seven advisory services for IT and outsourced services contracts.", body, "services")
+    page("services.html", "Services", "Discover Arteze's IT contract management services, including contract optimisation, supplier cost reduction, software licensing and commercial governance.", body, "services",
+         full_title="IT Contract Management Services & Supplier Optimisation | Arteze Limited")
 
 
 def service_page(s):
@@ -322,9 +377,20 @@ def service_page(s):
 
 def industries():
     body = page_hero("Industry expertise", "Different sectors. Different suppliers. The same opportunity to do better.",
-                     "Each sector has its own regulation, licensing quirks and supplier dynamics. We bring commercial insight shaped by all of them.", btns()) + f'''
-<section class="sec deep"><div class="wrap"><div class="g3">{"".join(ind_card(i) for i in INDUSTRIES)}<div class="card band rv span2"><div><h3>Don't see your sector?</h3><p class="muted" style="margin:0">Supplier contracts look different in every sector, but the questions worth asking are often the same.</p></div><a class="btn arrow" href="contact.html">Talk to us </a></div></div></div></section>{cta()}'''
-    page("industries.html", "Industries", "How Arteze helps insurance, financial services, public sector, infrastructure, energy, manufacturing and IT service providers.", body, "industries")
+                     "Each sector has its own regulation, licensing quirks and supplier dynamics. We bring commercial insight shaped by all of them.", btns()) + detail_section("Sector expertise", "IT supplier management that fits your industry",
+    ["Every industry buys from different suppliers, works under different rules and cares about different things. We take those differences into account when we review your agreements, so the improvements we suggest make sense for the way your organisation actually works."],
+    "What we look at in each sector",
+    ["Banking and financial services: Oversight of financial technology and outsourced service suppliers, contract compliance and commercial control.",
+     "Insurance: Technology supplier agreements, software costs and the service commitments behind them.",
+     "Government and public sector: Procurement governance, supplier accountability and getting full value from public budgets.",
+     "Infrastructure and transport: Supplier performance and service levels for services that cannot afford to fail.",
+     "Energy and utilities: Long-term agreements, technology supplier costs and the inefficiencies that build up over time.",
+     "Manufacturing: Enterprise software, subscriptions and supplier agreements that may include services nobody uses any more.",
+     "IT service providers: Client relationships, account management and keeping the clients you already have."],
+    link=("#sectors", "Find your sector")) + f'''
+<section class="sec deep" id="sectors"><div class="wrap"><div class="g3">{"".join(ind_card(i) for i in INDUSTRIES)}<div class="card band rv span2"><div><h3>Don't see your sector?</h3><p class="muted" style="margin:0">Supplier contracts look different in every sector, but the questions worth asking are often the same.</p></div><a class="btn arrow" href="contact.html">Talk to us </a></div></div></div></section>{cta()}'''
+    page("industries.html", "Industries", "Arteze Limited supports financial services, insurance, government, infrastructure, energy, manufacturing and IT service providers with supplier contract management.", body, "industries",
+         full_title="Industry Expertise in IT Supplier Management | Arteze Limited")
 
 
 def industry_page(i):
@@ -370,8 +436,18 @@ def brochures():
 def stories():
     cards = "".join(f'''<div class="card story rv"><span class="tag">{E(sec)}</span><div class="fig">{E(fig)}</div><h3>{E(t)}</h3>
 <dl><dt>The challenge</dt><dd>{E(c)}</dd><dt>The approach</dt><dd>{E(a)}</dd><dt>The outcome</dt><dd>{E(o)}</dd></dl><p class="fn">{E(STORY_NOTE)}</p></div>''' for sec, fig, t, c, a, o in STORIES)
-    page("success-stories.html", "Success stories", "Examples of supplier contract results from our founder's earlier roles.",
-         insights_hero("success-stories.html") + f'<section class="sec deep"><div class="wrap g2">{cards}</div></section>{cta()}', "insights")
+    intro = detail_section("Our results", "Contract management success stories",
+    ["The examples on this page come from contract reviews, supplier negotiations, invoice checks and ongoing performance management. Most of them are from roles our founder held before setting up Arteze, and client details are withheld.",
+     "They show what a structured approach to supplier management can achieve, and the kind of problems we look for when we review your contracts."],
+    "What the examples cover",
+    ["Supplier cost reduction: Cutting supplier spend that was not needed.",
+     "Contract optimisation: Finding commercial gaps in existing agreements and closing them.",
+     "Software licensing: Finding unused licences and getting control of software entitlements.",
+     "Supplier performance: Holding suppliers to account through regular reviews and monitoring.",
+     "Commercial governance: Stronger oversight of contracts, invoices and supplier reporting."])
+    page("success-stories.html", "Success stories", "Examples of how contract reviews, supplier negotiations and commercial governance have delivered measurable results, including work from our founder's earlier roles.",
+         insights_hero("success-stories.html") + intro + f'<section class="sec deep"><div class="wrap g2">{cards}</div></section>{cta()}', "insights",
+         full_title="IT Contract Management Success Stories | Arteze Limited")
 
 
 def use_cases():
@@ -391,11 +467,19 @@ def careers():
     roles = "".join(f'<div class="card rv"><h3>{E(t)}</h3><p class="muted">{E(d)}</p><span class="tag" style="margin:0">{E(l)}</span></div>' for t, d, l in ROLES)
     body = page_hero("Careers at Arteze", "For people who read the small print, and enjoy it.",
                      "Work alongside experienced commercial people on real supplier contracts, from renewals and negotiations to everyday governance.",
-                     btns("mailto:hello@arteze.co.uk?subject=Talent%20network", "Join our talent network")) + f'''
-<section class="sec deep"><div class="wrap"><div class="head rv">{eyebrow("Roles we hire for")}<h2>Where you could make your mark</h2>
+                     btns("mailto:hello@arteze.co.uk?subject=Talent%20network", "Join our talent network")) + detail_section("Working at Arteze", "Grow your career with Arteze Limited",
+    ["Our work is on real supplier contracts, from renewals and negotiations to invoice checks and everyday governance. If you like solving commercial problems and getting into the detail, you will learn a great deal here about contract management, procurement, software licensing and supplier relationships."],
+    "Why people join us",
+    ["Practical experience: You learn contract management and supplier optimisation by doing it on live client work.",
+     "Variety: Our clients work in different industries with different suppliers, so no two problems are quite the same.",
+     "Experienced guidance: You work alongside our founder, who has spent more than 25 years on the buyer's side of the table.",
+     "Room to grow: As your expertise in procurement, contract management and commercial operations grows, so does your role."],
+    link=("#roles", "Explore current opportunities")) + f'''
+<section class="sec deep" id="roles"><div class="wrap"><div class="head rv">{eyebrow("Roles we hire for")}<h2>Where you could make your mark</h2>
 <p class="lead">Send your CV and a short introduction to <a href="mailto:hello@arteze.co.uk?subject=Talent%20network">hello@arteze.co.uk</a>. Tell us which supplier problem you most enjoy solving.</p></div>
 <div class="g3">{roles}</div><p class="note">We keep what you send us confidential and use it only to consider you for current and future roles.</p></div></section>'''
-    page("careers.html", "Careers", "Commercial contract, sourcing and licensing roles at Arteze in Milton Keynes, London and Hyderabad.", body, "careers")
+    page("careers.html", "Careers", "Explore career opportunities at Arteze Limited and develop your expertise in commercial contract management, procurement and supplier optimisation.", body, "careers",
+         full_title="Careers at Arteze Limited | Commercial Contract Management Jobs")
 
 
 def contact():
@@ -418,8 +502,19 @@ def contact():
 <div class="card"><span class="tag">Email us directly</span><p style="margin:0"><a href="mailto:hello@arteze.co.uk">hello@arteze.co.uk</a></p></div>
 <div class="card"><span class="tag">United Kingdom · HQ</span><h3>Arteze Limited</h3><p class="muted">35 Ruddington Avenue, Broughton<br>Milton Keynes, MK10 9XA<br>United Kingdom</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=35+Ruddington+Avenue+Broughton+Milton+Keynes+MK10+9XA" target="_blank" rel="noopener">View map</a></div>
 <div class="card"><span class="tag">India · Delivery centre</span><h3>Arteze GDC India Private Limited</h3><p class="muted">Unit 532, 5th Floor, Jyothi Granules<br>Kondapur, Gachibowli<br>Hyderabad, TS 500084</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Jyothi+Granules+Kondapur+Hyderabad+500084" target="_blank" rel="noopener">View map</a></div>
-</div></div></section>'''
-    page("contact.html", "Contact", "Book a free first conversation with Arteze about a supplier contract, renewal or client relationship.", body, "contact")
+</div></div></section>
+''' + detail_section("How we can help", "Let's talk about your supplier contracts",
+    ["You might be facing a renewal, watching software licensing costs rise, or wondering whether a supplier is delivering what you pay for. Whatever it is, we can help you see what your options are, whether that is an independent contract review, supplier optimisation or ongoing governance."],
+    "Things we often help with",
+    ["Reviewing existing IT and outsourced service contracts.",
+     "Finding ways to reduce supplier costs.",
+     "Improving supplier performance and accountability.",
+     "Strengthening commercial governance and contract oversight.",
+     "Preparing for upcoming renewals and negotiations."],
+    more=("Start with a conversation", "You do not need to have all the answers before you get in touch. Tell us what is on your mind and we will help you work out the next step. The first conversation is free, confidential and comes with no obligation. You can also email us at hello@arteze.co.uk."),
+    link=("#contact-form", "Book a free conversation"), cls="")
+    page("contact.html", "Contact", "Contact Arteze Limited to discuss IT contract management, supplier cost optimisation, software licensing and commercial governance. Book a free conversation.", body, "contact",
+         full_title="Contact Arteze Limited | IT Contract Management & Supplier Optimisation")
 
 
 def app_care():

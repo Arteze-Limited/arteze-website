@@ -287,3 +287,13 @@ a.pic:hover .img img{transform:scale(1.04)}
 .ac-step input{width:64px;height:40px;border:0;background:transparent;color:var(--text);text-align:center;font:700 16px Manrope,sans-serif;-moz-appearance:textfield}
 .ac-step input::-webkit-inner-spin-button,.ac-step input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .ac-calc .out b#ac-month{font-size:clamp(1.6rem,3.2vw,2.3rem)}
+
+/* explanatory content sections (detail_section in build.py) */
+.detail{align-items:start}
+.detail h2{margin-bottom:.6em}
+.detail .lead{font-size:1.06rem}
+.detail .card li strong{color:var(--text)}
+.detail-more{max-width:760px;margin-top:40px}
+.detail-more p{font-size:1.06rem}
+.detail-more .btn{margin-top:6px}
+@media (max-width:860px){.detail{grid-template-columns:1fr}}
